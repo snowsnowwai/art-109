@@ -13,50 +13,9 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- <nav class="navbar">
-        <div class="container-fluid">
-            <ul class="nav">
-                <li>
-                    <a href="index.html" class="logo-link">
-                        <img class="logo-default" src="images/logo/logo.png" alt="MEOW">
-                        <img class="logo-hover" src="images/logo/logo-hover.png" alt="MEOW">
-                    </a>
-                </li>
-                <li>
-                    <a href="missed-connections.html">Missed Connections</a>
-                </li>
-                <li>
-                    <a href="sour-audrey.html">Sour Audrey</a>
-                </li>
-                <li class="active">
-                    <a href="canvas.html" aria-current="page">Etch a Sketch</a>
-                </li>
-                <li>
-                    <a href="spiraling.html">Spiraling</a>
-                </li>
-                <li>
-                    <a href="me.html">Me!</a>
-                </li>
-            </ul>
-        </div>
-    </nav> -->
     <main>
         <header class="site-header">
             <h1>[YOUR ART HERE]</h1>
-        <!-- <h1 class="ascii-logo" aria-label="YOUR ART HERE">
-<pre>
-▓██   ██▓ ▒█████   █    ██  ██▀███      ▄▄▄       ██▀███  ▄▄▄█████▓    ██░ ██ ▓█████  ██▀███  ▓█████ 
- ▒██  ██▒▒██▒  ██▒ ██  ▓██▒▓██ ▒ ██▒   ▒████▄    ▓██ ▒ ██▒▓  ██▒ ▓▒   ▓██░ ██▒▓█   ▀ ▓██ ▒ ██▒▓█   ▀ 
-  ▒██ ██░▒██░  ██▒▓██  ▒██░▓██ ░▄█ ▒   ▒██  ▀█▄  ▓██ ░▄█ ▒▒ ▓██░ ▒░   ▒██▀▀██░▒███   ▓██ ░▄█ ▒▒███   
-  ░ ▐██▓░▒██   ██░▓▓█  ░██░▒██▀▀█▄     ░██▄▄▄▄██ ▒██▀▀█▄  ░ ▓██▓ ░    ░▓█ ░██ ▒▓█  ▄ ▒██▀▀█▄  ▒▓█  ▄ 
-  ░ ██▒▓░░ ████▓▒░▒▒█████▓ ░██▓ ▒██▒    ▓█   ▓██▒░██▓ ▒██▒  ▒██▒ ░    ░▓█▒░██▓░▒████▒░██▓ ▒██▒░▒████▒
-   ██▒▒▒ ░ ▒░▒░▒░ ░▒▓▒ ▒ ▒ ░ ▒▓ ░▒▓░    ▒▒   ▓▒█░░ ▒▓ ░▒▓░  ▒ ░░       ▒ ░░▒░▒░░ ▒░ ░░ ▒▓ ░▒▓░░░ ▒░ ░
- ▓██ ░▒░   ░ ▒ ▒░ ░░▒░ ░ ░   ░▒ ░ ▒░     ▒   ▒▒ ░  ░▒ ░ ▒░    ░        ▒ ░▒░ ░ ░ ░  ░  ░▒ ░ ▒░ ░ ░  ░
- ▒ ▒ ░░  ░ ░ ░ ▒   ░░░ ░ ░   ░░   ░      ░   ▒     ░░   ░   ░          ░  ░░ ░   ░     ░░   ░    ░   
- ░ ░         ░ ░     ░        ░              ░  ░   ░                  ░  ░  ░   ░  ░   ░        ░  ░
- ░ ░                                                                                                 
-</pre>
-        </h1> -->
         </header>
         <div id="canvas_div">
             <canvas id="canvas" width="700" height="700"></canvas>
@@ -93,160 +52,160 @@
                 </div>
             </div>
         </div>
-            <style>
-                .grid-container {
-                    display: grid;
-                    grid-template-columns: 70px 70px 70px 70px 70px 70px 70px 70px;
-                    grid-template-rows: 70px 70px;
-                    padding: 5px;
-                    row-gap: 15px;
-                }
+        <style>
+            .grid-container {
+                display: grid;
+                grid-template-columns: 70px 70px 70px 70px 70px 70px 70px 70px;
+                grid-template-rows: 70px 70px;
+                padding: 5px;
+                row-gap: 15px;
+            }
 
-                .grid-item {
-                    border: 3px solid rgb(0, 0, 0);
-                    padding: 5px;
-                    text-align: center;
-                    margin: 0 4px;
-                }
-                .grid-item:hover {
-                    cursor: pointer;
-                    transform: scale(1.3);
-                }
+            .grid-item {
+                border: 3px solid rgb(0, 0, 0);
+                padding: 5px;
+                text-align: center;
+                margin: 0 4px;
+            }
+            .grid-item:hover {
+                cursor: pointer;
+                transform: scale(1.3);
+            }
 
-                #canvas_div {
-                    text-align: center;
-                    display: block;
-                    margin-left: auto;
-                    margin-right: auto;
-                    margin-bottom: 100px;
-                }
+            #canvas_div {
+                text-align: center;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+                margin-bottom: 100px;
+            }
 
-                canvas {
-                    border: 4px solid black;
-                    background-color: rgb(255, 255, 255);
-                }
+            canvas {
+                border: 4px solid black;
+                background-color: rgb(255, 255, 255);
+            }
 
-                .circle:hover {
-                    cursor: pointer;
-                    transform: scale(1.5);
-                }
+            .circle:hover {
+                cursor: pointer;
+                transform: scale(1.5);
+            }
 
-                .button:hover {
-                    cursor: pointer;
-                    transform: scale(1.2);
-                }
-            </style>
+            .button:hover {
+                cursor: pointer;
+                transform: scale(1.2);
+            }
+        </style>
 
-            <script>
-                const canvas = document.getElementById('canvas');
-                const context = canvas.getContext('2d');
-                let isDrawing = false;
-                let x = 0;
-                let y = 0;
+        <script>
+            const canvas = document.getElementById('canvas');
+            const context = canvas.getContext('2d');
+            let isDrawing = false;
+            let x = 0;
+            let y = 0;
 
-                function startup() {
-                    canvas.addEventListener('mousedown', (e) => {
+            function startup() {
+                canvas.addEventListener('mousedown', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const scaleX = canvas.width / rect.width; // Scale factor for X
+                    const scaleY = canvas.height / rect.height; // Scale factor for Y
+                    x = (e.clientX - rect.left) * scaleX;
+                    y = (e.clientY - rect.top) * scaleY;
+                    isDrawing = true;
+                });
+
+                canvas.addEventListener('mousemove', (e) => {
+                    if (isDrawing) {
                         const rect = canvas.getBoundingClientRect();
                         const scaleX = canvas.width / rect.width; // Scale factor for X
                         const scaleY = canvas.height / rect.height; // Scale factor for Y
-                        x = (e.clientX - rect.left) * scaleX;
-                        y = (e.clientY - rect.top) * scaleY;
-                        isDrawing = true;
-                    });
+                        const newX = (e.clientX - rect.left) * scaleX;
+                        const newY = (e.clientY - rect.top) * scaleY;
+                        drawLine(context, x, y, newX, newY);
+                        x = newX;
+                        y = newY;
+                    }
+                });
 
-                    canvas.addEventListener('mousemove', (e) => {
-                        if (isDrawing) {
-                            const rect = canvas.getBoundingClientRect();
-                            const scaleX = canvas.width / rect.width; // Scale factor for X
-                            const scaleY = canvas.height / rect.height; // Scale factor for Y
-                            const newX = (e.clientX - rect.left) * scaleX;
-                            const newY = (e.clientY - rect.top) * scaleY;
-                            drawLine(context, x, y, newX, newY);
-                            x = newX;
-                            y = newY;
-                        }
-                    });
+                canvas.addEventListener('mouseup', () => {
+                    if (isDrawing) {
+                        isDrawing = false;
+                    }
+                });
 
-                    canvas.addEventListener('mouseup', () => {
-                        if (isDrawing) {
-                            isDrawing = false;
-                        }
-                    });
+                changeWidth('10');
+            }
 
-                    changeWidth('10');
-                }
+            document.addEventListener("DOMContentLoaded", startup);
 
-                document.addEventListener("DOMContentLoaded", startup);
+            function drawLine(context, x1, y1, x2, y2) {
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                function drawLine(context, x1, y1, x2, y2) {
-                    const dx = x2 - x1;
-                    const dy = y2 - y1;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
+                const circleSpacing = context.lineWidth / 10;
+                const circleRadius = context.lineWidth / 2;
 
-                    const circleSpacing = context.lineWidth / 10;
-                    const circleRadius = context.lineWidth / 2;
+                const maxCircles = Math.floor(distance / circleSpacing);
 
-                    const maxCircles = Math.floor(distance / circleSpacing);
+                if (maxCircles > 0) {
+                    for (let i = 0; i <= maxCircles; i++) {
+                        const t = i / maxCircles;
+                        const cx = x1 + dx * t;
+                        const cy = y1 + dy * t;
 
-                    if (maxCircles > 0) {
-                        for (let i = 0; i <= maxCircles; i++) {
-                            const t = i / maxCircles;
-                            const cx = x1 + dx * t;
-                            const cy = y1 + dy * t;
-
-                            context.beginPath();
-                            context.arc(cx, cy, circleRadius, 0, Math.PI * 2);
-                            context.fillStyle = context.strokeStyle;
-                            context.fill();
-                        }
+                        context.beginPath();
+                        context.arc(cx, cy, circleRadius, 0, Math.PI * 2);
+                        context.fillStyle = context.strokeStyle;
+                        context.fill();
                     }
                 }
+            }
 
-                const savedDrawings = [];
-                    function saveDrawing() {
-                        if (savedDrawings.length >= 3) {
-                            return;
-                        }
-                        savedDrawings.push(canvas.toDataURL('image/png'));
-                        clearArea();
-                        if (savedDrawings.length === 3) {
-                            showLabelPrompt();
-}
+            const savedDrawings = [];
+                function saveDrawing() {
+                    if (savedDrawings.length >= 3) {
+                        return;
                     }
-                const frames = [
-                    { src: 'gray_frame.png', top: '19%', left: '19%', size: '62%' },
-                    { src: 'blue_frame.png', top: '18%', left: '18%', size: '64%' },
-                    { src: 'gold_frame.png', top: '17%', left: '17%', size: '66%' }
-                 ];
+                    savedDrawings.push(canvas.toDataURL('image/png'));
+                    clearArea();
+                    if (savedDrawings.length === 3) {
+                        showLabelPrompt();
+                    }
+                }
+            const frames = [
+                { src: 'gray_frame.png', top: '19%', left: '19%', size: '62%' },
+                { src: 'blue_frame.png', top: '18%', left: '18%', size: '64%' },
+                { src: 'gold_frame.png', top: '17%', left: '17%', size: '66%' }
+                ];
             function showLabelPrompt() {
-                    const main = document.querySelector('main');
-                    const canvasDiv = document.getElementById('canvas_div');
-                    main.style.minHeight = '100vh';
-                    main.style.display = 'flex';
-                    main.style.flexDirection = 'column';
-                    canvasDiv.innerHTML = '';
-                    canvasDiv.style.flex = '1';
-                    canvasDiv.style.display = 'flex';
-                    canvasDiv.style.flexDirection = 'column';
-                    canvasDiv.style.alignItems = 'center';
-                    canvasDiv.style.justifyContent = 'center';
-                    canvasDiv.style.gap = '20px';
-                    canvasDiv.style.minHeight = '50vh';
-                    canvasDiv.style.minHeight = '0';
-                    canvasDiv.style.margin = '0';
-                    const labelInput = document.createElement('textarea');
-                    labelInput.placeholder = 'type here';
-                    labelInput.style.width = 'min(420px, 80vw)';
-                    labelInput.style.height = '180px';
-                    labelInput.style.padding = '12px';
-                    labelInput.style.border = '3px solid #000';
-                    labelInput.style.borderRadius = '12px';
-                    labelInput.style.background = '#fff';
-                    labelInput.style.color = '#111';
-                    labelInput.style.fontFamily = 'Silkscreen, sans-serif';
-                    labelInput.style.fontSize = '16px';
-                    labelInput.style.resize = 'none';
-                    function makeBox(placeholder, height) {
+                const main = document.querySelector('main');
+                const canvasDiv = document.getElementById('canvas_div');
+                main.style.minHeight = '100vh';
+                main.style.display = 'flex';
+                main.style.flexDirection = 'column';
+                canvasDiv.innerHTML = '';
+                canvasDiv.style.flex = '1';
+                canvasDiv.style.display = 'flex';
+                canvasDiv.style.flexDirection = 'column';
+                canvasDiv.style.alignItems = 'center';
+                canvasDiv.style.justifyContent = 'center';
+                canvasDiv.style.gap = '20px';
+                canvasDiv.style.minHeight = '50vh';
+                canvasDiv.style.minHeight = '0';
+                canvasDiv.style.margin = '0';
+                const labelInput = document.createElement('textarea');
+                labelInput.placeholder = 'type here';
+                labelInput.style.width = 'min(420px, 80vw)';
+                labelInput.style.height = '180px';
+                labelInput.style.padding = '12px';
+                labelInput.style.border = '3px solid #000';
+                labelInput.style.borderRadius = '12px';
+                labelInput.style.background = '#fff';
+                labelInput.style.color = '#111';
+                labelInput.style.fontFamily = 'Silkscreen, sans-serif';
+                labelInput.style.fontSize = '16px';
+                labelInput.style.resize = 'none';
+                function makeBox(placeholder, height) {
                     const box = document.createElement('textarea');
                     box.placeholder = placeholder;
                     box.style.width = 'min(420px, 80vw)';
@@ -260,32 +219,32 @@
                     box.style.fontSize = '16px';
                     box.style.resize = 'none';
                     return box;
-                    }
-                    const titleInput = makeBox('title', '90px');
-                    const descriptionInput = makeBox('description', '160px');
-                    const doneButton = document.createElement('button');
-                    doneButton.textContent = 'DONE';
-                    doneButton.style.boxSizing = 'border-box';
-                    doneButton.style.border = '3px solid #000';
-                    doneButton.style.width = '150px';
-                    doneButton.style.height = '70px';
-                    doneButton.style.borderRadius = '15px';
-                    doneButton.style.backgroundColor = 'rgb(195, 187, 194)';
-                    doneButton.style.fontFamily = 'Silkscreen, sans-serif';
-                    doneButton.style.fontSize = '15px';
-                    doneButton.style.cursor = 'pointer';
-
-                    doneButton.addEventListener('click', function () {
-                        showSavedDrawings(titleInput.value, descriptionInput.value);
-                    });
-
-                    canvasDiv.appendChild(titleInput);
-                    canvasDiv.appendChild(descriptionInput);
-                    canvasDiv.appendChild(doneButton);
-                    titleInput.focus();
                 }
+                const titleInput = makeBox('title', '90px');
+                const descriptionInput = makeBox('description', '160px');
+                const doneButton = document.createElement('button');
+                doneButton.textContent = 'DONE';
+                doneButton.style.boxSizing = 'border-box';
+                doneButton.style.border = '3px solid #000';
+                doneButton.style.width = '150px';
+                doneButton.style.height = '70px';
+                doneButton.style.borderRadius = '15px';
+                doneButton.style.backgroundColor = 'rgb(195, 187, 194)';
+                doneButton.style.fontFamily = 'Silkscreen, sans-serif';
+                doneButton.style.fontSize = '15px';
+                doneButton.style.cursor = 'pointer';
 
-                function showSavedDrawings(titleText, descriptionText) {
+                doneButton.addEventListener('click', function () {
+                    showSavedDrawings(titleInput.value, descriptionInput.value);
+                });
+
+                canvasDiv.appendChild(titleInput);
+                canvasDiv.appendChild(descriptionInput);
+                canvasDiv.appendChild(doneButton);
+                titleInput.focus();
+            }
+
+            function showSavedDrawings(titleText, descriptionText) {
                 const main = document.querySelector('main');
                 const canvasDiv = document.getElementById('canvas_div');
 
@@ -309,112 +268,115 @@
                 framesRow.style.alignItems = 'center';
                 framesRow.style.gap = 'clamp(12px, 2vw, 24px)';
 
-    savedDrawings.forEach(function (src, index) {
-        const frameInfo = frames[index];
+                savedDrawings.forEach(function (src, index) {
+                    const frameInfo = frames[index];
 
-        const frameBox = document.createElement('div');
-        frameBox.style.position = 'relative';
-        frameBox.style.width = 'min(20vw, 34vh, 360px)';
-        frameBox.style.height = 'min(20vw, 34vh, 360px)';
+                    const frameBox = document.createElement('div');
+                    frameBox.style.position = 'relative';
+                    frameBox.style.width = 'min(20vw, 34vh, 360px)';
+                    frameBox.style.height = 'min(20vw, 34vh, 360px)';
 
-        const drawing = document.createElement('img');
-        drawing.src = src;
-        drawing.alt = 'Saved drawing';
-        drawing.style.position = 'absolute';
-        drawing.style.top = frameInfo.top;
-        drawing.style.left = frameInfo.left;
-        drawing.style.width = frameInfo.size;
-        drawing.style.height = frameInfo.size;
-        drawing.style.backgroundColor = '#FFFFFF';
+                    const drawing = document.createElement('img');
+                    drawing.src = src;
+                    drawing.alt = 'Saved drawing';
+                    drawing.style.position = 'absolute';
+                    drawing.style.top = frameInfo.top;
+                    drawing.style.left = frameInfo.left;
+                    drawing.style.width = frameInfo.size;
+                    drawing.style.height = frameInfo.size;
+                    drawing.style.backgroundColor = '#FFFFFF';
 
-        const frame = document.createElement('img');
-        frame.src = frameInfo.src;
-        frame.alt = '';
-        frame.style.position = 'absolute';
-        frame.style.top = '0';
-        frame.style.left = '0';
-        frame.style.width = '100%';
-        frame.style.height = '100%';
-        frame.style.pointerEvents = 'none';
+                    const frame = document.createElement('img');
+                    frame.src = frameInfo.src;
+                    frame.alt = '';
+                    frame.style.position = 'absolute';
+                    frame.style.top = '0';
+                    frame.style.left = '0';
+                    frame.style.width = '100%';
+                    frame.style.height = '100%';
+                    frame.style.pointerEvents = 'none';
 
-        frameBox.appendChild(drawing);
-        frameBox.appendChild(frame);
-        framesRow.appendChild(frameBox);
-    });
+                    frameBox.appendChild(drawing);
+                    frameBox.appendChild(frame);
+                    framesRow.appendChild(frameBox);
+                });
 
-    const labelSlot = document.createElement('div');
-    labelSlot.style.position = 'absolute';
-    labelSlot.style.top = '0';
-    labelSlot.style.bottom = '0';
-    labelSlot.style.left = 'calc(50% + (min(20vw, 34vh, 360px) * 3 + clamp(12px, 2vw, 24px) * 2) / 2)';
-    labelSlot.style.right = '0';
-    labelSlot.style.display = 'flex';
-    labelSlot.style.alignItems = 'center';
-    labelSlot.style.justifyContent = 'center';
+                const labelSlot = document.createElement('div');
+                labelSlot.style.position = 'absolute';
+                labelSlot.style.top = '0';
+                labelSlot.style.bottom = '0';
+                labelSlot.style.left = 'calc(50% + (min(20vw, 34vh, 360px) * 3 + clamp(12px, 2vw, 24px) * 2) / 2)';
+                labelSlot.style.right = '0';
+                labelSlot.style.display = 'flex';
+                labelSlot.style.alignItems = 'center';
+                labelSlot.style.justifyContent = 'center';
 
-    const placardWrap = document.createElement('div');
-    placardWrap.style.position = 'relative';
-    placardWrap.style.height = 'min(20vw, 34vh, 360px)';
+                const placardWrap = document.createElement('div');
+                placardWrap.style.position = 'relative';
+                placardWrap.style.height = 'min(24vw, 40.8vh, 432px)';
 
-    const placard = document.createElement('img');
-    placard.src = 'label.png';
-    placard.alt = '';
-    placard.style.display = 'block';
-    placard.style.height = '100%';
-    placard.style.width = 'auto';
+                const placard = document.createElement('img');
+                placard.src = 'label.png';
+                placard.alt = '';
+                placard.style.display = 'block';
+                placard.style.height = '100%';
+                placard.style.width = 'auto';
 
-    const labelText = document.createElement('div');
-    labelText.style.position = 'absolute';
-    labelText.style.top = '12%';
-    labelText.style.left = '14%';
-    labelText.style.width = '72%';
-    labelText.style.height = '76%';
-    labelText.style.boxSizing = 'border-box';
-    labelText.style.padding = '4px';
-    labelText.style.color = '#111';
-    labelText.style.fontFamily = 'Silkscreen, sans-serif';
-    labelText.style.textAlign = 'center';
-    labelText.style.overflow = 'hidden';
-    labelText.style.pointerEvents = 'none';
+                const labelText = document.createElement('div');
+                labelText.style.position = 'absolute';
+                labelText.style.top = '12%';
+                labelText.style.left = '14%';
+                labelText.style.width = '72%';
+                labelText.style.height = '76%';
+                labelText.style.boxSizing = 'border-box';
+                labelText.style.padding = '4px';
+                labelText.style.color = '#111';
+                labelText.style.fontFamily = 'Silkscreen, sans-serif';
+                labelText.style.textAlign = 'center';
+                labelText.style.overflow = 'hidden';
+                labelText.style.pointerEvents = 'none';
 
-    const titleLine = document.createElement('p');
-    titleLine.textContent = titleText;
-    titleLine.style.margin = '0 0 8px 0';
-    titleLine.style.fontWeight = '700';
-    titleLine.style.fontSize = 'clamp(12px, 1.3vw, 18px)';
-    titleLine.style.lineHeight = '1.3';
-    titleLine.style.whiteSpace = 'pre-wrap';
+                const titleLine = document.createElement('p');
+                titleLine.textContent = titleText;
+                titleLine.style.margin = '0 0 8px 0';
+                titleLine.style.fontWeight = '700';
+                titleLine.style.fontSize = 'clamp(12px, 1.3vw, 18px)';
+                titleLine.style.lineHeight = '1.3';
+                titleLine.style.whiteSpace = 'pre-wrap';
 
-    const descriptionLine = document.createElement('p');
-    descriptionLine.textContent = descriptionText;
-    descriptionLine.style.margin = '0';
-    descriptionLine.style.fontWeight = '400';
-    descriptionLine.style.fontSize = 'clamp(9px, 1vw, 14px)';
-    descriptionLine.style.lineHeight = '1.4';
-    descriptionLine.style.whiteSpace = 'pre-wrap';
+                const descriptionLine = document.createElement('p');
+                descriptionLine.textContent = descriptionText;
+                descriptionLine.style.margin = '0';
+                descriptionLine.style.fontWeight = '400';
+                descriptionLine.style.fontSize = 'clamp(9px, 1vw, 14px)';
+                descriptionLine.style.lineHeight = '1.4';
+                descriptionLine.style.whiteSpace = 'pre-wrap';
+                descriptionLine.style.overflowWrap = 'anywhere';
+                descriptionLine.style.wordBreak = 'break-word';
+                descriptionLine.style.maxWidth = '100%';
 
-    labelText.appendChild(titleLine);
-    labelText.appendChild(descriptionLine);
+                labelText.appendChild(titleLine);
+                labelText.appendChild(descriptionLine);
 
-    placardWrap.appendChild(placard);
-    placardWrap.appendChild(labelText);
-    labelSlot.appendChild(placardWrap);
-    canvasDiv.appendChild(framesRow);
-    canvasDiv.appendChild(labelSlot);
+                placardWrap.appendChild(placard);
+                placardWrap.appendChild(labelText);
+                labelSlot.appendChild(placardWrap);
+                canvasDiv.appendChild(framesRow);
+                canvasDiv.appendChild(labelSlot);
                 }
-    function clearArea() {
-        context.setTransform(1, 0, 0, 1, 0, 0);
-        context.clearRect(0, 0, context.canvas.width, context.canvas.height);
-    }
+            function clearArea() {
+                context.setTransform(1, 0, 0, 1, 0, 0);
+                context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+            }
 
-    function changeColor(color) {
-        context.strokeStyle = color;
-    }
+            function changeColor(color) {
+                context.strokeStyle = color;
+            }
 
-    function changeWidth(width) {
-        context.lineWidth = width;
-    }
-            </script>
+            function changeWidth(width) {
+                context.lineWidth = width;
+            }
+        </script>
     </main>
 </body>
 </html>
