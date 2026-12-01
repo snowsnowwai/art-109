@@ -75,14 +75,84 @@
             #canvas_div {
                 text-align: center;
                 display: block;
+                width: min(700px, 100%);
                 margin-left: auto;
                 margin-right: auto;
                 margin-bottom: 100px;
             }
 
             canvas {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1;
                 border: 4px solid black;
                 background-color: rgb(255, 255, 255);
+                box-sizing: border-box;
+            }
+
+            .controls {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    margin-top: 20px;
+            }
+            .button {
+                box-sizing: border-box;
+                border: 3px solid rgb(0, 0, 0);
+                width: 150px;
+                height: 70px;
+                padding: 0;
+                border-radius: 15px;
+                background-color: rgb(195, 187, 194);
+                font-size: 15px;
+                font-family: Silkscreen, sans-serif;
+            }
+            @media (max-width: 900px) {
+                .controls {
+                    width: 100%;
+                    max-width: 100%;
+                    margin-left: 0;
+                    margin-right: 0;
+                    box-sizing: border-box;
+                }
+                .grid-container {
+                    flex: 1 1 auto;
+                    min-width: 0;
+                    grid-template-columns: repeat(8, minmax(0, 1fr));
+                    grid-template-rows: auto;
+                    padding: 2px;
+                    row-gap: 6px;
+                }
+                .grid-item {
+                    aspect-ratio: 1;
+                    margin: 0 2px;
+                    padding: 0;
+                }
+                .button-column {
+                    flex: 0 0 auto;
+                    gap: 8px;
+                    margin-right: 0;
+                }
+                .button {
+                    width: clamp(64px, 16vw, 110px);
+                    height: clamp(36px, 9vw, 52px);
+                    font-size: clamp(9px, 2.2vw, 12px);
+                    border-width: 2px;
+                    border-radius: 10px;
+                }
+            }
+            @media (max-width: 800px) and (min-width: 741px) {
+                #canvas_div {
+                    width: calc(100% - 40px);
+                }
+            }
+            @media (max-width: 740px) {
+                #canvas_div {
+                    width: calc(100% - 20px);
+                }
             }
 
             .circle:hover {
@@ -102,156 +172,164 @@
             let isDrawing = false;
             let x = 0;
             let y = 0;
-
+            
             function startup() {
-                canvas.addEventListener('mousedown', (e) => {
-                    const rect = canvas.getBoundingClientRect();
-                    const scaleX = canvas.width / rect.width; // Scale factor for X
-                    const scaleY = canvas.height / rect.height; // Scale factor for Y
-                    x = (e.clientX - rect.left) * scaleX;
-                    y = (e.clientY - rect.top) * scaleY;
-                    isDrawing = true;
-                });
-
-                canvas.addEventListener('mousemove', (e) => {
-                    if (isDrawing) {
+                    canvas.addEventListener('mousedown', (e) => {
                         const rect = canvas.getBoundingClientRect();
                         const scaleX = canvas.width / rect.width; // Scale factor for X
                         const scaleY = canvas.height / rect.height; // Scale factor for Y
-                        const newX = (e.clientX - rect.left) * scaleX;
-                        const newY = (e.clientY - rect.top) * scaleY;
-                        drawLine(context, x, y, newX, newY);
-                        x = newX;
-                        y = newY;
-                    }
-                });
-
-                canvas.addEventListener('mouseup', () => {
-                    if (isDrawing) {
-                        isDrawing = false;
-                    }
-                });
-
-                changeWidth('10');
-            }
-
-            document.addEventListener("DOMContentLoaded", startup);
-
-            function drawLine(context, x1, y1, x2, y2) {
-                const dx = x2 - x1;
-                const dy = y2 - y1;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-
-                const circleSpacing = context.lineWidth / 10;
-                const circleRadius = context.lineWidth / 2;
-
-                const maxCircles = Math.floor(distance / circleSpacing);
-
-                if (maxCircles > 0) {
-                    for (let i = 0; i <= maxCircles; i++) {
-                        const t = i / maxCircles;
-                        const cx = x1 + dx * t;
-                        const cy = y1 + dy * t;
-
-                        context.beginPath();
-                        context.arc(cx, cy, circleRadius, 0, Math.PI * 2);
-                        context.fillStyle = context.strokeStyle;
-                        context.fill();
+                        x = (e.clientX - rect.left) * scaleX;
+                        y = (e.clientY - rect.top) * scaleY;
+                        isDrawing = true;
+                    });
+                    canvas.addEventListener('mousemove', (e) => {
+                        if (isDrawing) {
+                            const rect = canvas.getBoundingClientRect();
+                            const scaleX = canvas.width / rect.width; // Scale factor for X
+                            const scaleY = canvas.height / rect.height; // Scale factor for Y
+                            const newX = (e.clientX - rect.left) * scaleX;
+                            const newY = (e.clientY - rect.top) * scaleY;
+                            drawLine(context, x, y, newX, newY);
+                            x = newX;
+                            y = newY;
+                        }
+                    });
+                    canvas.addEventListener('mouseup', () => {
+                        if (isDrawing) {
+                            isDrawing = false;
+                        }
+                    });
+                    changeWidth('10');
+                }
+                document.addEventListener("DOMContentLoaded", startup);
+            
+                function drawLine(context, x1, y1, x2, y2) {
+                    const dx = x2 - x1;
+                    const dy = y2 - y1;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const circleSpacing = context.lineWidth / 10;
+                    const circleRadius = context.lineWidth / 2;
+                    const maxCircles = Math.floor(distance / circleSpacing);
+                    if (maxCircles > 0) {
+                        for (let i = 0; i <= maxCircles; i++) {
+                            const t = i / maxCircles;
+                            const cx = x1 + dx * t;
+                            const cy = y1 + dy * t;
+                            context.beginPath();
+                            context.arc(cx, cy, circleRadius, 0, Math.PI * 2);
+                            context.fillStyle = context.strokeStyle;
+                            context.fill();
+                        }
                     }
                 }
-            }
+                const savedDrawings = [];
+                    function saveDrawing() {
+                        if (savedDrawings.length >= 3) {
+                            return;
+                        }
+                        const snapshot = document.createElement('canvas');
+                        snapshot.width = canvas.width;
+                        snapshot.height = canvas.height;
+                        const snapshotContext = snapshot.getContext('2d');
+                        snapshotContext.fillStyle = '#FFFFFF';
+                        snapshotContext.fillRect(0, 0, snapshot.width, snapshot.height);
+                        snapshotContext.drawImage(canvas, 0, 0);
+                        savedDrawings.push(snapshot.toDataURL('image/png'));
+                        clearArea();
+                        if (savedDrawings.length === 3) {
+                            showLabelPrompt();
+}
+                    }
 
-            const savedDrawings = [];
-                function saveDrawing() {
-                    if (savedDrawings.length >= 3) {
-                        return;
-                    }
-                    savedDrawings.push(canvas.toDataURL('image/png'));
-                    clearArea();
-                    if (savedDrawings.length === 3) {
-                        showLabelPrompt();
-                    }
-                }
-            const frames = [
-                { src: 'gray_frame.png', top: '19%', left: '19%', size: '62%' },
-                { src: 'blue_frame.png', top: '18%', left: '18%', size: '64%' },
-                { src: 'gold_frame.png', top: '17%', left: '17%', size: '66%' }
-                ];
+                 const frames = [
+                    { src: 'gray_frame.png', top: '19%', left: '19%', size: '62%' },
+                    { src: 'blue_frame.png', top: '18%', left: '18%', size: '64%' },
+                    { src: 'gold_frame.png', top: '17%', left: '17%', size: '66%' }
+                 ];
+
             function showLabelPrompt() {
-                const main = document.querySelector('main');
-                const canvasDiv = document.getElementById('canvas_div');
-                main.style.minHeight = '100vh';
-                main.style.display = 'flex';
-                main.style.flexDirection = 'column';
-                canvasDiv.innerHTML = '';
-                canvasDiv.style.flex = '1';
-                canvasDiv.style.display = 'flex';
-                canvasDiv.style.flexDirection = 'column';
-                canvasDiv.style.alignItems = 'center';
-                canvasDiv.style.justifyContent = 'center';
-                canvasDiv.style.gap = '20px';
-                canvasDiv.style.minHeight = '50vh';
-                canvasDiv.style.minHeight = '0';
-                canvasDiv.style.margin = '0';
-                const labelInput = document.createElement('textarea');
-                labelInput.placeholder = 'type here';
-                labelInput.style.width = 'min(420px, 80vw)';
-                labelInput.style.height = '180px';
-                labelInput.style.padding = '12px';
-                labelInput.style.border = '3px solid #000';
-                labelInput.style.borderRadius = '12px';
-                labelInput.style.background = '#fff';
-                labelInput.style.color = '#111';
-                labelInput.style.fontFamily = 'Silkscreen, sans-serif';
-                labelInput.style.fontSize = '16px';
-                labelInput.style.resize = 'none';
-                function makeBox(placeholder, height) {
-                    const box = document.createElement('textarea');
-                    box.placeholder = placeholder;
-                    box.style.width = 'min(420px, 80vw)';
-                    box.style.height = height;
-                    box.style.padding = '12px';
-                    box.style.border = '3px solid #000';
-                    box.style.borderRadius = '12px';
-                    box.style.background = '#fff';
-                    box.style.color = '#111';
-                    box.style.fontFamily = 'Silkscreen, sans-serif';
-                    box.style.fontSize = '16px';
-                    box.style.resize = 'none';
-                    return box;
+                    const main = document.querySelector('main');
+                    const canvasDiv = document.getElementById('canvas_div');
+                    main.style.minHeight = '100vh';
+                    main.style.display = 'flex';
+                    main.style.flexDirection = 'column';
+                    canvasDiv.innerHTML = '';
+                    canvasDiv.style.flex = '1';
+                    canvasDiv.style.display = 'flex';
+                    canvasDiv.style.flexDirection = 'column';
+                    canvasDiv.style.alignItems = 'center';
+                    canvasDiv.style.justifyContent = 'center';
+                    canvasDiv.style.gap = 'clamp(12px, 3vh, 20px)';
+                    canvasDiv.style.width = '100%';
+                    canvasDiv.style.maxWidth = '100%';
+                    canvasDiv.style.minHeight = '0';
+                    canvasDiv.style.margin = '0';
+                    canvasDiv.style.padding = 'clamp(12px, 4vw, 24px)';
+                    canvasDiv.style.boxSizing = 'border-box';
+                    function makeBox(placeholder, height, maxLength) {
+                        const wrap = document.createElement('div');
+                        wrap.style.position = 'relative';
+                        wrap.style.width = 'min(420px, 100%)';   
+            
+            const box = document.createElement('textarea');
+                        box.placeholder = placeholder;
+                        box.maxLength = maxLength;
+                        box.style.width = '100%';
+                        box.style.height = height;
+                        box.style.boxSizing = 'border-box';
+                        box.style.padding = '12px 12px 28px 12px';
+                        box.style.border = '3px solid #000';
+                        box.style.borderRadius = '12px';
+                        box.style.background = '#fff';
+                        box.style.color = '#111';
+                        box.style.fontFamily = 'Silkscreen, sans-serif';
+                        box.style.fontSize = 'clamp(14px, 3.5vw, 16px)';
+                        box.style.resize = 'none';
+                        const counter = document.createElement('span');
+                        counter.textContent = String(maxLength);
+                        counter.style.position = 'absolute';
+                        counter.style.right = '10px';
+                        counter.style.bottom = '8px';
+                        counter.style.fontFamily = 'Silkscreen, sans-serif';
+                        counter.style.fontSize = '12.1px';
+                        counter.style.color = '#666';
+                        counter.style.pointerEvents = 'none';
+                        box.addEventListener('input', function () {
+                            counter.textContent = String(maxLength - box.value.length);
+                        });
+                        wrap.appendChild(box);
+                        wrap.appendChild(counter);
+                        return { wrap: wrap, box: box };
+                    }
+
+                    const titleField = makeBox('title (10)', 'clamp(72px, 14vh, 90px)', 10);
+                    const descriptionField = makeBox('description (200)', 'clamp(120px, 24vh, 160px)', 200);
+                    const doneButton = document.createElement('button');
+                    doneButton.textContent = 'DONE';
+                    doneButton.style.boxSizing = 'border-box';
+                    doneButton.style.border = '3px solid #000';
+                    doneButton.style.width = 'min(150px, 70%)';
+                    doneButton.style.height = 'clamp(52px, 10vh, 70px)';
+                    doneButton.style.borderRadius = '15px';
+                    doneButton.style.backgroundColor = 'rgb(195, 187, 194)';
+                    doneButton.style.fontFamily = 'Silkscreen, sans-serif';
+                    doneButton.style.fontSize = '15px';
+                    doneButton.style.cursor = 'pointer';
+                    doneButton.addEventListener('click', function () {
+                        showSavedDrawings(titleField.box.value, descriptionField.box.value);
+                    });
+                    canvasDiv.appendChild(titleField.wrap);
+                    canvasDiv.appendChild(descriptionField.wrap);
+                    canvasDiv.appendChild(doneButton);
+                    titleField.box.focus();
                 }
-                const titleInput = makeBox('title', '90px');
-                const descriptionInput = makeBox('description', '160px');
-                const doneButton = document.createElement('button');
-                doneButton.textContent = 'DONE';
-                doneButton.style.boxSizing = 'border-box';
-                doneButton.style.border = '3px solid #000';
-                doneButton.style.width = '150px';
-                doneButton.style.height = '70px';
-                doneButton.style.borderRadius = '15px';
-                doneButton.style.backgroundColor = 'rgb(195, 187, 194)';
-                doneButton.style.fontFamily = 'Silkscreen, sans-serif';
-                doneButton.style.fontSize = '15px';
-                doneButton.style.cursor = 'pointer';
 
-                doneButton.addEventListener('click', function () {
-                    showSavedDrawings(titleInput.value, descriptionInput.value);
-                });
-
-                canvasDiv.appendChild(titleInput);
-                canvasDiv.appendChild(descriptionInput);
-                canvasDiv.appendChild(doneButton);
-                titleInput.focus();
-            }
-
-            function showSavedDrawings(titleText, descriptionText) {
+                function showSavedDrawings(titleText, descriptionText) {
                 const main = document.querySelector('main');
                 const canvasDiv = document.getElementById('canvas_div');
-
                 main.style.minHeight = '100vh';
                 main.style.display = 'flex';
                 main.style.flexDirection = 'column';
-
                 canvasDiv.innerHTML = '';
                 canvasDiv.style.position = 'relative';
                 canvasDiv.style.flex = '1';
@@ -262,121 +340,561 @@
                 canvasDiv.style.margin = '0';
                 canvasDiv.style.padding = '0';
                 canvasDiv.style.minHeight = '0';
-
                 const framesRow = document.createElement('div');
                 framesRow.style.display = 'flex';
                 framesRow.style.alignItems = 'center';
                 framesRow.style.gap = 'clamp(12px, 2vw, 24px)';
 
                 savedDrawings.forEach(function (src, index) {
-                    const frameInfo = frames[index];
+        const frameInfo = frames[index];
+        const frameBox = document.createElement('div');
+        frameBox.style.position = 'relative';
+        frameBox.style.width = 'min(20vw, 34vh, 360px)';
+        frameBox.style.height = 'min(20vw, 34vh, 360px)';
+        const drawing = document.createElement('img');
+        drawing.src = src;
+        drawing.alt = 'Saved drawing';
+        drawing.style.position = 'absolute';
+        drawing.style.top = frameInfo.top;
+        drawing.style.left = frameInfo.left;
+        drawing.style.width = frameInfo.size;
+        drawing.style.height = frameInfo.size;
+        drawing.style.backgroundColor = '#FFFFFF';
+        const frame = document.createElement('img');
+        frame.src = frameInfo.src;
+        frame.alt = '';
+        frame.style.position = 'absolute';
+        frame.style.top = '0';
+        frame.style.left = '0';
+        frame.style.width = '100%';
+        frame.style.height = '100%';
+        frame.style.pointerEvents = 'none';
+        frameBox.appendChild(drawing);
+        frameBox.appendChild(frame);
+        framesRow.appendChild(frameBox);
+    });
+    const labelSlot = document.createElement('div');
+    labelSlot.style.position = 'absolute';
+    labelSlot.style.top = '0';
+    labelSlot.style.bottom = '0';
+    labelSlot.style.left = 'calc(50% + (min(20vw, 34vh, 360px) * 3 + clamp(12px, 2vw, 24px) * 2) / 2)';
+    labelSlot.style.right = '0';
+    labelSlot.style.display = 'flex';
+    labelSlot.style.alignItems = 'center';
+    labelSlot.style.justifyContent = 'center';
+    const placardWrap = document.createElement('div');
+    placardWrap.style.position = 'relative';
+    placardWrap.style.height = 'min(24vw, 40.8vh, 432px)';
+    const placard = document.createElement('img');
+    placard.src = 'label.png';
+    placard.alt = '';
+    placard.style.display = 'block';
+    placard.style.height = '100%';
+    placard.style.width = 'auto';
 
-                    const frameBox = document.createElement('div');
-                    frameBox.style.position = 'relative';
-                    frameBox.style.width = 'min(20vw, 34vh, 360px)';
-                    frameBox.style.height = 'min(20vw, 34vh, 360px)';
 
-                    const drawing = document.createElement('img');
-                    drawing.src = src;
-                    drawing.alt = 'Saved drawing';
-                    drawing.style.position = 'absolute';
-                    drawing.style.top = frameInfo.top;
-                    drawing.style.left = frameInfo.left;
-                    drawing.style.width = frameInfo.size;
-                    drawing.style.height = frameInfo.size;
-                    drawing.style.backgroundColor = '#FFFFFF';
-
-                    const frame = document.createElement('img');
-                    frame.src = frameInfo.src;
-                    frame.alt = '';
-                    frame.style.position = 'absolute';
-                    frame.style.top = '0';
-                    frame.style.left = '0';
-                    frame.style.width = '100%';
-                    frame.style.height = '100%';
-                    frame.style.pointerEvents = 'none';
-
-                    frameBox.appendChild(drawing);
-                    frameBox.appendChild(frame);
-                    framesRow.appendChild(frameBox);
-                });
-
-                const labelSlot = document.createElement('div');
-                labelSlot.style.position = 'absolute';
-                labelSlot.style.top = '0';
-                labelSlot.style.bottom = '0';
-                labelSlot.style.left = 'calc(50% + (min(20vw, 34vh, 360px) * 3 + clamp(12px, 2vw, 24px) * 2) / 2)';
-                labelSlot.style.right = '0';
-                labelSlot.style.display = 'flex';
-                labelSlot.style.alignItems = 'center';
-                labelSlot.style.justifyContent = 'center';
-
-                const placardWrap = document.createElement('div');
-                placardWrap.style.position = 'relative';
-                placardWrap.style.height = 'min(24vw, 40.8vh, 432px)';
-
-                const placard = document.createElement('img');
-                placard.src = 'label.png';
-                placard.alt = '';
-                placard.style.display = 'block';
-                placard.style.height = '100%';
-                placard.style.width = 'auto';
-
-                const labelText = document.createElement('div');
-                labelText.style.position = 'absolute';
-                labelText.style.top = '12%';
-                labelText.style.left = '14%';
-                labelText.style.width = '72%';
-                labelText.style.height = '76%';
-                labelText.style.boxSizing = 'border-box';
-                labelText.style.padding = '4px';
-                labelText.style.color = '#111';
-                labelText.style.fontFamily = 'Silkscreen, sans-serif';
-                labelText.style.textAlign = 'center';
-                labelText.style.overflow = 'hidden';
-                labelText.style.pointerEvents = 'none';
-
-                const titleLine = document.createElement('p');
-                titleLine.textContent = titleText;
-                titleLine.style.margin = '0 0 8px 0';
-                titleLine.style.fontWeight = '700';
-                titleLine.style.fontSize = 'clamp(12px, 1.3vw, 18px)';
-                titleLine.style.lineHeight = '1.3';
-                titleLine.style.whiteSpace = 'pre-wrap';
-
-                const descriptionLine = document.createElement('p');
-                descriptionLine.textContent = descriptionText;
-                descriptionLine.style.margin = '0';
-                descriptionLine.style.fontWeight = '400';
-                descriptionLine.style.fontSize = 'clamp(9px, 1vw, 14px)';
-                descriptionLine.style.lineHeight = '1.4';
-                descriptionLine.style.whiteSpace = 'pre-wrap';
-                descriptionLine.style.overflowWrap = 'anywhere';
-                descriptionLine.style.wordBreak = 'break-word';
-                descriptionLine.style.maxWidth = '100%';
-
-                labelText.appendChild(titleLine);
-                labelText.appendChild(descriptionLine);
-
-                placardWrap.appendChild(placard);
-                placardWrap.appendChild(labelText);
-                labelSlot.appendChild(placardWrap);
-                canvasDiv.appendChild(framesRow);
-                canvasDiv.appendChild(labelSlot);
+    const labelText = document.createElement('div');
+    labelText.style.position = 'absolute';
+    labelText.style.top = '12%';
+    labelText.style.left = '14%';
+    labelText.style.width = '72%';
+    labelText.style.height = '76%';
+    labelText.style.boxSizing = 'border-box';
+    labelText.style.padding = '4px';
+    labelText.style.color = '#111';
+    labelText.style.fontFamily = 'Silkscreen, sans-serif';
+    labelText.style.textAlign = 'center';
+    labelText.style.overflow = 'hidden';
+    labelText.style.pointerEvents = 'none';
+    const titleLine = document.createElement('p');
+    titleLine.textContent = titleText;
+    titleLine.style.margin = '0 0 8px 0';
+    titleLine.style.fontWeight = '700';
+    titleLine.style.fontSize = 'clamp(12px, 1.3vw, 18px)';
+    titleLine.style.lineHeight = '1.3';
+    titleLine.style.whiteSpace = 'pre-wrap';
+    const descriptionLine = document.createElement('p');
+    descriptionLine.textContent = descriptionText;
+    descriptionLine.style.margin = '0';
+    descriptionLine.style.fontWeight = '400';
+    descriptionLine.style.fontSize = 'clamp(9px, 1vw, 14px)';
+    descriptionLine.style.lineHeight = '1.4';
+    descriptionLine.style.whiteSpace = 'pre-wrap';
+    descriptionLine.style.overflowWrap = 'anywhere';
+    descriptionLine.style.wordBreak = 'break-word';
+    descriptionLine.style.maxWidth = '100%';
+    labelText.appendChild(titleLine);
+    labelText.appendChild(descriptionLine);
+    placardWrap.appendChild(placard);
+    placardWrap.appendChild(labelText);
+    labelSlot.appendChild(placardWrap);
+    const saveButton = document.createElement('button');
+    saveButton.className = 'button';
+    saveButton.textContent = 'SAVE';
+    saveButton.style.position = 'absolute';
+    saveButton.style.zIndex = '2';
+    saveButton.addEventListener('click', function () {
+        showThumbnailPage(titleText, descriptionText);
+    });
+    
+    canvasDiv.appendChild(framesRow);
+    canvasDiv.appendChild(labelSlot);
+    canvasDiv.appendChild(saveButton);
+    function placeSaveButton() {
+        const framesRect = framesRow.getBoundingClientRect();
+        const titleRect = titleLine.getBoundingClientRect();
+        const parentRect = canvasDiv.getBoundingClientRect();
+        const belowFrames = framesRect.bottom - parentRect.top + 36;
+        const titleCenter = titleRect.top - parentRect.top + (titleRect.height / 2) - 35;
+        saveButton.style.left = (framesRect.left - parentRect.left + (framesRect.width / 2)) + 'px';
+        saveButton.style.top = Math.max(belowFrames, titleCenter) + 'px';
+        saveButton.style.transform = 'translateX(-50%)';
+    }
+    placeSaveButton();
+    window.addEventListener('resize', placeSaveButton);
+    window.placeGallerySaveButton = placeSaveButton;
                 }
-            function clearArea() {
-                context.setTransform(1, 0, 0, 1, 0, 0);
-                context.clearRect(0, 0, context.canvas.width, context.canvas.height);
-            }
+                function showThumbnailPage(titleText, descriptionText) {
+                    if (window.placeGallerySaveButton) {
+                        window.removeEventListener('resize', window.placeGallerySaveButton);
+                    }
+                    const main = document.querySelector('main');
+                    const canvasDiv = document.getElementById('canvas_div');
+                    main.style.minHeight = '100vh';
+                    main.style.display = 'flex';
+                    main.style.flexDirection = 'column';
+                    canvasDiv.innerHTML = '';
+                    canvasDiv.style.position = 'relative';
+                    canvasDiv.style.flex = '1';
+                    canvasDiv.style.display = 'flex';
+                    canvasDiv.style.flexDirection = 'column';
+                    canvasDiv.style.alignItems = 'center';
+                    canvasDiv.style.justifyContent = 'center';
+                    canvasDiv.style.gap = '0';
+                    canvasDiv.style.width = '100%';
+                    canvasDiv.style.maxWidth = '100%';
+                    canvasDiv.style.margin = '0';
+                    canvasDiv.style.padding = '20px';
+                    canvasDiv.style.boxSizing = 'border-box';
+                    canvasDiv.style.minHeight = '0';
+                    function makeThumbShell() {
+                        const thumb = document.createElement('div');
+                        thumb.style.width = '200px';
+                        thumb.style.height = '200px';
+                        thumb.style.flex = '0 0 200px';
+                        thumb.style.overflow = 'hidden';
+                        thumb.style.position = 'relative';
+                        thumb.style.background = '#fff';
+                        thumb.style.border = '2px solid #000';
+                        thumb.style.boxSizing = 'border-box';
+                        thumb.style.cursor = 'pointer';
+                        thumb.addEventListener('click', function () {
+                            const selected = thumb.getAttribute('data-selected') === 'true';
+                            thumb.setAttribute('data-selected', selected ? 'false' : 'true');
+                            thumb.style.outline = selected ? 'none' : '5px solid #99afd7';
+                            thumb.style.outlineOffset = '0px';
+                            updateSelectedSave();
+                        });
+                        return thumb;
+                    }
 
-            function changeColor(color) {
-                context.strokeStyle = color;
-            }
+            const thumbs = [];
+                    function trackThumb(thumb) {
+                        thumbs.push(thumb);
+                        return thumb;
+                    }
+                    function updateSelectedSave() {
+                        const anySelected = thumbs.some(function (thumb) {
+                            return thumb.getAttribute('data-selected') === 'true';
+                        });
+                        saveSelectedButton.style.display = anySelected ? '' : 'none';
+                    }
+                    const thumbRow = document.createElement('div');
+                    thumbRow.style.display = 'flex';
+                    thumbRow.style.flexDirection = 'row';
+                    thumbRow.style.alignItems = 'center';
+                    thumbRow.style.justifyContent = 'center';
+                    thumbRow.style.flexWrap = 'wrap';
+                    thumbRow.style.gap = '16px';
+                    thumbRow.style.width = '100%';
+                    savedDrawings.forEach(function (src) {
+                        const thumb = makeThumbShell();
+                        const image = document.createElement('img');
+                        image.src = src;
+                        image.alt = 'Saved drawing';
+                        image.style.width = '100%';
+                        image.style.height = '100%';
+                        image.style.objectFit = 'cover';
+                        image.style.display = 'block';
+                        thumb.appendChild(image);
+                        thumbRow.appendChild(thumb);
+                        thumbRow.appendChild(trackThumb(thumb));
+                    });
+                    
+            const labelThumb = makeThumbShell();
+                    const labelImage = document.createElement('img');
+                    labelImage.src = 'label.png';
+                    labelImage.alt = '';
+                    labelImage.style.width = '100%';
+                    labelImage.style.height = '100%';
+                    labelImage.style.objectFit = 'fill';
+                    labelImage.style.display = 'block';
+                    const labelCopy = document.createElement('div');
+                    labelCopy.style.position = 'absolute';
+                    labelCopy.style.top = '12%';
+                    labelCopy.style.left = '14%';
+                    labelCopy.style.width = '72%';
+                    labelCopy.style.height = '76%';
+                    labelCopy.style.overflow = 'hidden';
+                    labelCopy.style.textAlign = 'center';
+                    labelCopy.style.color = '#111';
+                    labelCopy.style.fontFamily = 'Silkscreen, sans-serif';
+                    labelCopy.style.pointerEvents = 'none';
+                    const thumbTitle = document.createElement('p');
+                    thumbTitle.textContent = titleText;
+                    thumbTitle.style.margin = '0 0 4px 0';
+                    thumbTitle.style.fontWeight = '700';
+                    thumbTitle.style.fontSize = '12px';
+                    thumbTitle.style.lineHeight = '1.2';
+                    thumbTitle.style.whiteSpace = 'pre-wrap';
+                    thumbTitle.style.overflowWrap = 'anywhere';
+                    const thumbDescription = document.createElement('p');
+                    thumbDescription.textContent = descriptionText;
+                    thumbDescription.style.margin = '0';
+                    thumbDescription.style.fontWeight = '400';
+                    thumbDescription.style.fontSize = '9px';
+                    thumbDescription.style.lineHeight = '1.3';
+                    thumbDescription.style.whiteSpace = 'pre-wrap';
+                    thumbDescription.style.overflowWrap = 'anywhere';
+                    labelCopy.appendChild(thumbTitle);
+                    labelCopy.appendChild(thumbDescription);
+                    labelThumb.appendChild(labelImage);
+                    labelThumb.appendChild(labelCopy);
+                    thumbRow.appendChild(labelThumb);
+                    thumbRow.appendChild(trackThumb(labelThumb));
+                    const galleryThumb = makeThumbShell();
+                    galleryThumb.style.background = '#441b2a';
+                    const galleryHeading = document.createElement('div');
+                    galleryHeading.textContent = '[YOUR ART HERE]';
+                    galleryHeading.style.color = '#fff';
+                    galleryHeading.style.fontFamily = 'Sixtyfour, sans-serif';
+                    galleryHeading.style.fontSize = '7px';
+                    galleryHeading.style.textAlign = 'center';
+                    galleryHeading.style.padding = '10px 6px 0';
+                    const galleryScene = document.createElement('div');
+                    galleryScene.style.display = 'flex';
+                    galleryScene.style.alignItems = 'center';
+                    galleryScene.style.justifyContent = 'center';
+                    galleryScene.style.gap = '4px';
+                    galleryScene.style.height = '150px';
+                    savedDrawings.forEach(function (src, index) {
+                        const frameInfo = frames[index];
+                        const miniFrame = document.createElement('div');
+                        miniFrame.style.position = 'relative';
+                        miniFrame.style.width = '36px';
+                        miniFrame.style.height = '36px';
+                        const miniArt = document.createElement('img');
+                        miniArt.src = src;
+                        miniArt.alt = '';
+                        miniArt.style.position = 'absolute';
+                        miniArt.style.top = frameInfo.top;
+                        miniArt.style.left = frameInfo.left;
+                        miniArt.style.width = frameInfo.size;
+                        miniArt.style.height = frameInfo.size;
+                        miniArt.style.background = '#fff';
+                        const miniBorder = document.createElement('img');
+                        miniBorder.src = frameInfo.src;
+                        miniBorder.alt = '';
+                        miniBorder.style.position = 'absolute';
+                        miniBorder.style.top = '0';
+                        miniBorder.style.left = '0';
+                        miniBorder.style.width = '100%';
+                        miniBorder.style.height = '100%';
+                        miniFrame.appendChild(miniArt);
+                        miniFrame.appendChild(miniBorder);
+                        galleryScene.appendChild(miniFrame);
+                    });
+                    
+            const miniLabel = document.createElement('img');
+                    miniLabel.src = 'label.png';
+                    miniLabel.alt = '';
+                    miniLabel.style.height = '48px';
+                    miniLabel.style.width = 'auto';
+                    galleryScene.appendChild(miniLabel);
+                    galleryThumb.appendChild(galleryHeading);
+                    galleryThumb.appendChild(galleryScene);
+                    thumbRow.appendChild(galleryThumb);
+                    thumbRow.appendChild(trackThumb(galleryThumb));
+                    const saveAllButton = document.createElement('button');
+                    saveAllButton.className = 'button';
+                    saveAllButton.textContent = 'SAVE ALL';
+                    saveAllButton.style.marginTop = '36px';
+                    saveAllButton.addEventListener('click', function () {
+                        downloadAllImages(titleText, descriptionText);
+                    });
+                    const saveSelectedButton = document.createElement('button');
+                    saveSelectedButton.className = 'button';
+                    saveSelectedButton.textContent = 'SAVE';
+                    saveSelectedButton.style.marginTop = '36px';
+                    saveSelectedButton.style.display = 'none';
+                    saveSelectedButton.addEventListener('click', function () {
+                        const selectedIndexes = thumbs.map(function (thumb, index) {
+                            return thumb.getAttribute('data-selected') === 'true' ? index : -1;
+                        }).filter(function (index) {
+                            return index >= 0;
+                        });
+                        downloadAllImages(titleText, descriptionText, selectedIndexes);
+                    });
+                    canvasDiv.appendChild(thumbRow);
+                    canvasDiv.appendChild(saveAllButton);
+                    canvasDiv.appendChild(saveSelectedButton);
+                }
+                function loadImage(src) {
+                    return new Promise(function (resolve, reject) {
+                        const image = new Image();
+                        image.onload = function () {
+                            resolve(image);
+                        };
+                        image.onerror = reject;
+                        image.src = src;
+                    });
+                }
+                
+            function wrapLines(ctx, text, maxWidth) {
+                    const lines = [];
+                    String(text || '').split('\n').forEach(function (paragraph) {
+                        if (!paragraph) {
+                            lines.push('');
+                            return;
+                        }
+                        let line = '';
+                        paragraph.split(' ').forEach(function (word) {
+                            const pieces = [];
+                            let piece = '';
+                            word.split('').forEach(function (character) {
+                                const nextPiece = piece + character;
+                                if (ctx.measureText(nextPiece).width > maxWidth && piece) {
+                                    pieces.push(piece);
+                                    piece = character;
+                                } else {
+                                    piece = nextPiece;
+                                }
+                            });
+                            if (piece) {
+                                pieces.push(piece);
+                            }
+                            pieces.forEach(function (part) {
+                                const nextLine = line ? line + ' ' + part : part;
+                                if (ctx.measureText(nextLine).width > maxWidth && line) {
+                                    lines.push(line);
+                                    line = part;
+                                } else {
+                                    line = nextLine;
+                                }
+                            });
+                        });
+                        if (line) {
+                            lines.push(line);
+                        }
+                    });
+                    return lines;
+                }
+                function downloadBlob(blob, filename) {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(function () {
+                        URL.revokeObjectURL(url);
+                    }, 1000);
+                }
+                function canvasToBlob(canvas) {
+                    return new Promise(function (resolve) {
+                        canvas.toBlob(resolve, 'image/png');
+                    });
+                }
+                function crc32(bytes) {
+                    let table = crc32.table;
+                    if (!table) {
+                        table = new Uint32Array(256);
+                        for (let index = 0; index < 256; index++) {
+                            let value = index;
+                            for (let bit = 0; bit < 8; bit++) {
+                                value = (value & 1) ? (0xEDB88320 ^ (value >>> 1)) : (value >>> 1);
+                            }
+                            table[index] = value >>> 0;
+                        }
+                        crc32.table = table;
+                    }
+                    let crc = 0xFFFFFFFF;
+                    for (let index = 0; index < bytes.length; index++) {
+                        crc = table[(crc ^ bytes[index]) & 0xFF] ^ (crc >>> 8);
+                    }
+                    return (crc ^ 0xFFFFFFFF) >>> 0;
+                }
+                
+            function zipFiles(files) {
+                    const encoder = new TextEncoder();
+                    const localParts = [];
+                    const centralParts = [];
+                    let offset = 0;
+                    files.forEach(function (file) {
+                        const nameBytes = encoder.encode(file.name);
+                        const data = file.data;
+                        const checksum = crc32(data);
+                        const local = new Uint8Array(30 + nameBytes.length);
+                        const localView = new DataView(local.buffer);
+                        localView.setUint32(0, 0x04034b50, true);
+                        localView.setUint16(4, 20, true);
+                        localView.setUint16(8, 0, true);
+                        localView.setUint32(14, checksum, true);
+                        localView.setUint32(18, data.length, true);
+                        localView.setUint32(22, data.length, true);
+                        localView.setUint16(26, nameBytes.length, true);
+                        local.set(nameBytes, 30);
+                        const central = new Uint8Array(46 + nameBytes.length);
+                        const centralView = new DataView(central.buffer);
+                        centralView.setUint32(0, 0x02014b50, true);
+                        centralView.setUint16(4, 20, true);
+                        centralView.setUint16(6, 20, true);
+                        centralView.setUint32(16, checksum, true);
+                        centralView.setUint32(20, data.length, true);
+                        centralView.setUint32(24, data.length, true);
+                        centralView.setUint16(28, nameBytes.length, true);
+                        centralView.setUint32(42, offset, true);
+                        central.set(nameBytes, 46);
+                        localParts.push(local, data);
+                        centralParts.push(central);
+                        offset += local.length + data.length;
+                    });
+                    const centralSize = centralParts.reduce(function (sum, part) {
+                        return sum + part.length;
+                    }, 0);
+                    const end = new Uint8Array(22);
+                    const endView = new DataView(end.buffer);
+                    endView.setUint32(0, 0x06054b50, true);
+                    endView.setUint16(8, files.length, true);
+                    endView.setUint16(10, files.length, true);
+                    endView.setUint32(12, centralSize, true);
+                    endView.setUint32(16, offset, true);
+                    return new Blob(localParts.concat(centralParts, [end]), { type: 'application/zip' });
+                }
 
-            function changeWidth(width) {
-                context.lineWidth = width;
-            }
-        </script>
+                async function downloadAllImages(titleText, descriptionText, selectedIndexes) {
+                    await document.fonts.ready;
+                    const drawingImages = await Promise.all(savedDrawings.map(loadImage));
+                    const frameImages = await Promise.all(frames.map(function (frame) {
+                        return loadImage(frame.src);
+                    }));
+                    const labelImage = await loadImage('label.png');
+                    const files = [];
+                    drawingImages.forEach(function (drawing, index) {
+                        const exportCanvas = document.createElement('canvas');
+                        exportCanvas.width = drawing.width;
+                        exportCanvas.height = drawing.height;
+                        const exportContext = exportCanvas.getContext('2d');
+                        exportContext.fillStyle = '#FFFFFF';
+                        exportContext.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+                        exportContext.drawImage(drawing, 0, 0);
+                        files.push({ canvas: exportCanvas, name: 'drawing-' + (index + 1) + '.png' });
+                    });
+                    const labelCanvas = document.createElement('canvas');
+                    labelCanvas.width = labelImage.width;
+                    labelCanvas.height = labelImage.height;
+                    const labelContext = labelCanvas.getContext('2d');
+                    labelContext.drawImage(labelImage, 0, 0);
+                    const textX = labelCanvas.width * 0.14;
+                    const textWidth = labelCanvas.width * 0.72;
+                    let textY = labelCanvas.height * 0.14;
+                    labelContext.fillStyle = '#111';
+                    labelContext.textAlign = 'center';
+                    labelContext.textBaseline = 'top';
+                    const titleSize = Math.max(18, Math.round(labelCanvas.width * 0.055));
+                    labelContext.font = '700 ' + titleSize + 'px Silkscreen, sans-serif';
+                    wrapLines(labelContext, titleText, textWidth).forEach(function (line) {
+                        labelContext.fillText(line, textX + textWidth / 2, textY);
+                        textY += titleSize * 1.35;
+                    });
+                    textY += titleSize * 0.45;
+                    const descriptionSize = Math.max(14, Math.round(labelCanvas.width * 0.04));
+                    labelContext.font = '400 ' + descriptionSize + 'px Silkscreen, sans-serif';
+                    wrapLines(labelContext, descriptionText, textWidth).forEach(function (line) {
+                        labelContext.fillText(line, textX + textWidth / 2, textY);
+                        textY += descriptionSize * 1.4;
+                    });
+                    files.push({ canvas: labelCanvas, name: 'label.png' });
+                    const galleryCanvas = document.createElement('canvas');
+                    galleryCanvas.width = 1400;
+                    galleryCanvas.height = 860;
+                    const galleryContext = galleryCanvas.getContext('2d');
+                    galleryContext.fillStyle = '#441b2a';
+                    galleryContext.fillRect(0, 0, galleryCanvas.width, galleryCanvas.height);
+                    galleryContext.fillStyle = '#fff';
+                    galleryContext.font = '32px Sixtyfour, sans-serif';
+                    galleryContext.textAlign = 'center';
+                    galleryContext.textBaseline = 'top';
+                    galleryContext.fillText('[YOUR ART HERE]', galleryCanvas.width / 2, 40);
+                    const frameSize = 250;
+                    const frameGap = 20;
+                    const framesWidth = frameSize * 3 + frameGap * 2;
+                    const labelHeight = 300;
+                    const labelWidth = labelHeight * (labelImage.width / labelImage.height);
+                    const groupWidth = framesWidth + 36 + labelWidth;
+                    const startX = (galleryCanvas.width - groupWidth) / 2;
+                    const framesTop = 220;
+                    drawingImages.forEach(function (drawing, index) {
+                        const frameInfo = frames[index];
+                        const x = startX + index * (frameSize + frameGap);
+                        const inset = parseFloat(frameInfo.top) / 100;
+                        const size = parseFloat(frameInfo.size) / 100;
+                        const artX = x + frameSize * inset;
+                        const artY = framesTop + frameSize * inset;
+                        const artSize = frameSize * size;
+                        galleryContext.fillStyle = '#fff';
+                        galleryContext.fillRect(artX, artY, artSize, artSize);
+                        galleryContext.drawImage(drawing, artX, artY, artSize, artSize);
+                        galleryContext.drawImage(frameImages[index], x, framesTop, frameSize, frameSize);
+                    });
+                    galleryContext.drawImage(
+                        labelCanvas,
+                        startX + framesWidth + 36,
+                        framesTop + (frameSize - labelHeight) / 2,
+                        labelWidth,
+                        labelHeight
+                    );
+                    files.push({ canvas: galleryCanvas, name: 'gallery.png' });
+
+                    const chosen = selectedIndexes
+                        ? files.filter(function (_, index) {
+                            return selectedIndexes.indexOf(index) !== -1;
+                        })
+                        : files;
+                    const folder = selectedIndexes ? '[YOUR-ART-HERE]/' : '';
+                    const packed = [];
+                    for (let index = 0; index < chosen.length; index++) {
+                        const blob = await canvasToBlob(chosen[index].canvas);
+                        packed.push({
+                            name: folder + chosen[index].name,
+                            data: new Uint8Array(await blob.arrayBuffer())
+                        });
+                    }
+                    downloadBlob(zipFiles(packed), '[YOUR-ART-HERE].zip');
+                }
+
+    function clearArea() {
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+    }
+    function changeColor(color) {
+        context.strokeStyle = color;
+    }
+    function changeWidth(width) {
+        context.lineWidth = width;
+    }
+            </script>
     </main>
 </body>
 </html>
