@@ -10,7 +10,7 @@ async function startWebcam(){
         webcamVideo.srcObject = stream;
 
     } catch (error) {
-        console.log("error accessing webcam");
+        console.log("error accessing webcam", error);
     }
 }
 
